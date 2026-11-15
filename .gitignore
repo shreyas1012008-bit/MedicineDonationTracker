@@ -1,0 +1,10 @@
+﻿*.class
+bin/
+out/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+serviceAccount*.json
+credentials*.json
