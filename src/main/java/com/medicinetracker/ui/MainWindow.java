@@ -107,6 +107,45 @@ if ("Donor".equals(role)) {
                 "Expiry Alerts",
                 "Check medicines that are expired or approaching expiry.");
 
+        sidebar.add(Box.createVerticalGlue());
+        JButton logoutButton = new JButton("Logout");
+
+logoutButton.setFont(new Font("Arial", Font.BOLD, 15));
+logoutButton.setForeground(Color.WHITE);
+logoutButton.setBackground(new Color(180, 55, 55));
+logoutButton.setFocusPainted(false);
+logoutButton.setBorderPainted(false);
+logoutButton.setMaximumSize(new Dimension(210, 45));
+logoutButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+logoutButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+logoutButton.addActionListener(e -> {
+
+    int choice = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to logout?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION
+    );
+
+    if (choice == JOptionPane.YES_OPTION) {
+
+        JFrame loginFrame = new JFrame(
+                "Medicine Donation and Expiry Tracker"
+        );
+
+        loginFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        loginFrame.setSize(1000, 700);
+        loginFrame.setLocationRelativeTo(null);
+        loginFrame.setContentPane(new LoginPanel());
+        loginFrame.setVisible(true);
+
+        dispose();
+    }
+});
+
+sidebar.add(logoutButton);
+
         // Main content area
         contentPanel = new JPanel(new BorderLayout());
         contentPanel.setBackground(backgroundColor);
